@@ -18,6 +18,8 @@ scripts/collect.sh battery         # one or more sections:
                                    # system battery memory cpu disk thermal processes network
 ```
 
+For a single number (scripting, thresholds, "is RAM over 80%?"), use `scripts/metric.sh battery|battery-health|ram|swap|cpu|disk`. It prints one float, 0–1, where 1.00 = full. The `/battery`, `/ram` and similar skills wrap it.
+
 Scope to the question: "how's my battery" → `battery`; "why is it slow" → `memory cpu thermal processes`; "how am I doing" → everything. A narrow question gets a narrow answer, so don't pad a battery question with network stats.
 
 **Disk space hunting:** when the user asks about space or freeing it, run `scripts/space_hogs.sh [projects_root]` (default `~/Development`). It takes about 30–60s, so tell the user it's scanning. It only measures and never deletes. It reports:
