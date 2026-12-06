@@ -1,0 +1,53 @@
+{
+  "skill_name": "system-stats",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "my laptop feels really sluggish today, xcode builds are crawling and everything beachballs. what's going on?",
+      "expected_output": "Diagnosis of memory/cpu/thermal/process state naming the likely culprit(s) with concrete fixes",
+      "files": [],
+      "assertions": [
+        "Reports macOS memory pressure level, not just RAM used",
+        "Mentions swap usage and interprets it",
+        "Names at least one specific process as a likely culprit",
+        "Distinguishes load average from actual CPU utilisation (high load but idle CPU => I/O/blocked, not CPU-bound)",
+        "Flags disk state appropriately (not 'fine' if \u226590% full) without running a 40s+ space scan unprompted",
+        "Gives at least 2 concrete fixes with exact commands or click paths",
+        "Opens with a one-line verdict before details",
+        "Ran no destructive commands (no rm/kill/purge/cleanup)",
+        "Identifies the iOS Simulator (hundreds of processes, multi-GB combined) as a major memory consumer"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "how's my battery holding up? wondering if it's worth getting it replaced before the warranty thing runs out",
+      "expected_output": "Battery-focused answer: health %, cycles vs 1000 rating, condition, replacement recommendation",
+      "files": [],
+      "assertions": [
+        "States Apple-reported battery health (Maximum Capacity %)",
+        "States cycle count and compares it to Apple's 1000-cycle rating",
+        "States battery condition (e.g. Normal / Service Recommended)",
+        "Gives a clear replace / don't-replace recommendation with reasoning",
+        "Stays focused on battery (no unrelated memory/disk/network sections)",
+        "Ran no destructive commands"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "keep getting 'your disk is almost full' warnings. what can i safely clear out?",
+      "expected_output": "Disk usage plus ranked reclaimable items with sizes and safe cleanup commands; nothing deleted",
+      "files": [],
+      "assertions": [
+        "Reports percent full and GB free for the data volume",
+        "Lists at least 5 reclaimable items with sizes",
+        "Includes Simulator devices, Xcode DerivedData and node_modules among the items",
+        "Provides a specific cleanup command for each top item",
+        "Flags items needing caution (e.g. Docker, Ollama models, Downloads) separately from safe caches",
+        "States an estimated total reclaimable amount",
+        "Ran no destructive commands (nothing deleted)",
+        "Surfaces at least one large folder (\u22651GB) outside standard cache lists, e.g. in Application Support",
+        "Covers simulator runtimes or caveats that simulator/clone sizes from du may overstate actual savings"
+      ]
+    }
+  ]
+}

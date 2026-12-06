@@ -1,0 +1,5 @@
+{
+  "name": "system-stats-plugin",
+  "description": "Check a Mac's health — battery, memory pressure and swap, CPU load, disk space, thermals, top processes — and explain what's wrong and how to fix it, including a read-only scan for reclaimable dev caches and simulators",
+  "version": "1.0.0"
+}

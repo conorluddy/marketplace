@@ -20,6 +20,7 @@ My Claude Code plugin marketplace for distributing reusable skills.
 | **ios-aso** | Generate paste-ready English (U.S.) App Store Optimization metadata (ASO.md) for an iOS app by scanning its Swift/SwiftUI codebase — App Name, Subtitle, Keywords, category, screenshot captions, and research notes |
 | **app-review-guidelines** | Audit an iOS codebase against Apple's App Store Review Guidelines, triage rejections into fixes and Resolution Center replies, and run a pre-submission checklist — advisory REVIEW-RISK.md with guideline numbers |
 | **[spec-speak](plugins/spec-speak-plugin/README.md)** | Convert rough notes into rigorous, testable specs — EARS requirement templates, RFC 2119 keywords, INCOSE/ISO 29148 rules, Gherkin acceptance criteria, and interactive prompts for undecided product questions |
+| **system-stats** | Check a Mac's health — battery, memory pressure, CPU load, disk, thermals, top processes — diagnose what's wrong and find reclaimable dev caches (macOS) |
 
 ![69cf40c1-9f3a-4a06-9ea2-eb3097b9c6c6_text](https://github.com/user-attachments/assets/382b940d-f95d-44f7-8498-44205ab64861)
 
@@ -41,6 +42,7 @@ Add the marketplace, then install individual plugins:
 /plugin install ios-aso-plugin
 /plugin install app-review-guidelines-plugin
 /plugin install spec-speak-plugin
+/plugin install system-stats-plugin
 ```
 
 ## Adding a plugin
